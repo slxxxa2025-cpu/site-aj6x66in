@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأمن السيبراني العراقي | المطور مجهول</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #050505;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        #cyberCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a192f 0%, #020202 100%);
+        }
+        .container {
+            position: relative; z-index: 1;
+            max-width: 1100px; margin: 0 auto; padding: 2rem;
+        }
+        header { text-align: center; padding: 4rem 0 2rem; }
+        h1 {
+            font-size: 2.8rem; color: #00ffcc;
+            text-shadow: 0 0 12px rgba(0,255,204,0.4);
+            margin-bottom: 0.5rem; letter-spacing: 1px;
+        }
+        .subtitle { font-size: 1.1rem; color: #88c0d0; margin-bottom: 1rem; }
+        .dev { color: #ff6b6b; font-weight: bold; margin-top: 0.8rem; font-size: 0.95rem; }
+        .card {
+            background: rgba(12, 20, 35, 0.85);
+            border: 1px solid #00ffcc33; border-radius: 12px;
+            padding: 2rem; margin: 2rem 0;
+            backdrop-filter: blur(6px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 6px 22px rgba(0,255,204,0.15); }
+        h2 { color: #00ffcc; margin-bottom: 1rem; }
+        p { line-height: 1.8; margin-bottom: 1rem; }
+        .btn {
+            display: inline-block; padding: 0.8rem 1.6rem;
+            background: #00ffcc; color: #050505;
+            text-decoration: none; border-radius: 6px;
+            font-weight: bold; transition: 0.3s;
+        }
+        .btn:hover { background: #00cc99; box-shadow: 0 0 15px rgba(0,255,204,0.4); }
+        footer {
+            text-align: center; padding: 2rem; color: #555;
+            border-top: 1px solid #222; margin-top: 3rem; font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; } .container { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="cyberCanvas"></canvas>
+    <div class="container">
+        <header>
+            <h1>الأمن السيبراني العراقي</h1>
+            <div class="subtitle">حماية البنية الرقمية | تأمين البيانات | مراقبة التهديدات</div>
+            <div class="dev">المطور: مجهول</div>
+        </header>
+
+        <div class="card">
+            <h2>عن المنصة</h2>
+            <p>منصة متخصصة في تقديم حلول الأمن السيبراني المتكاملة للجهات الحكومية والخاصة في العراق. نعمل على حماية الأنظمة الحساسة، وتدريب الكوادر الوطنية، ومكافحة الهجمات الإلكترونية وفقاً لأعلى المعايير الدولية.</p>
+        </div>
+
+        <div class="card">
+            <h2>خدماتنا</h2>
+            <p>• اختبارات الاختراق وتحليل الثغرات<br>
+               • مراقبة الشبكات والكشف المتقدم عن التهديدات<br>
+               • تشفير البيانات وحماية الخصوصية<br>
+               • استشارات أمنية واستجابة طوارئ للحوادث</p>
+        </div>
+
+        <div class="card">
+            <h2>تواصل معنا</h2>
+            <p>للاستفسارات أو طلب دعم أمني، راسلنا عبر البريد الإلكتروني الآمن أو استخدم قنوات التواصل المشفرة.</p>
+            <a href="#" class="btn">طلب استشارة أمنية</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 الأمن السيبراني العراقي - جميع الحقوق محفوظة | تطوير: مجهول
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('cyberCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const count = 90;
+        const connDist = 140;
+        const mouse = { x: null, y: null };
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.size = Math.random() * 2 + 1;
+                this.code = ['0x','1A','FF','C7','00','E9','4D','2B'][Math.floor(Math.random()*8)] + Math.floor(Math.random()*99);
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.fillStyle = '#00ffcc';
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill();
+                ctx.font = '10px monospace';
+                ctx.fillStyle = '#00ffcc55';
+                ctx.fillText(this.code, this.x + 6, this.y - 5);
+            }
+        }
+
+        for(let i=0; i<count; i++) particles.push(new Particle());
+
+        window.addEventListener('mousemove', e => { mouse.x = e.x; mouse.y = e.y; });
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+        function animate() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+
+            for(let i=0; i<particles.length; i++) {
+                for(let j=i+1; j<particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if(dist < connDist) {
+                        ctx.strokeStyle = `rgba(0,255,204,${1-dist/connDist})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+                if(mouse.x) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if(dist < 180) {
+                        ctx.strokeStyle = `rgba(255,107,107,${1-dist/180})`;
+                        ctx.lineWidth = 0.7;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
